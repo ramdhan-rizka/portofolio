@@ -18,7 +18,10 @@
   })
 
   // Nama: ketebalan huruf mengikuti jarak kursor
-  const h1 = $('.hero h1'), hs = $$('.h', h1)
+  // Hurufnya dipecah di sini, bukan di HTML, supaya mesin pencari membaca nama sebagai kata utuh
+  const h1 = $('.hero h1'); h1.setAttribute('aria-label', h1.textContent)
+  $$('.baris', h1).forEach(b => { b.ariaHidden = 'true'; b.replaceChildren(...[...b.textContent].map(c => Object.assign(document.createElement('span'), { className: 'h', textContent: c }))) })
+  const hs = $$('.h', h1)
   if (!tenang) {
     hs.forEach((h, i) => h.animate([{ fontWeight: 100 }, { fontWeight: 900 }, { fontWeight: 800 }], { duration: 1100, delay: 250 + i * 45, easing: 'ease-out', fill: 'backwards' }))
     const papan = $('.hero .papan'); let pos = null
